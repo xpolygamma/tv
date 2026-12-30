@@ -42,6 +42,28 @@ body::-webkit-scrollbar {
 	}
 }
 
+#next-episode {
+	font-size: calc(0.4 * var(--h));
+	color: #fff;
+	text-align: left;
+	padding: 0 calc(0.2 * var(--h));
+	display: flex;
+	align-items: center;
+	gap: calc(0.17 * var(--h));
+	width: max-content;
+	
+	p {
+		white-space: nowrap;
+		margin-block-start: 0 !important;
+		margin-block-end: 0 !important;
+	}
+	svg {
+		fill: #fff;
+		height: calc(.35 * var(--h));
+		margin-top: calc(.01 * var(--h));
+	}
+}
+		
 .select {
 	display: grid;
 	grid-template-rows: 1fr 3fr;
@@ -112,6 +134,8 @@ body::-webkit-scrollbar {
 	}
 }
 
+
+		
 b {
 	font-weight: 700;
 	background: linear-gradient(to bottom, #70f 40%, #a0f);
@@ -119,6 +143,7 @@ b {
 	-webkit-background-clip: text;
 	color: transparent !important;
 	-webkit-text-fill-color: transparent !important;
+	display: inline-block;
 }
 #change-server {
 	width: calc(20 * var(--u));
@@ -209,6 +234,10 @@ b {
 				<div id="episodelist" class="options" hidden>
 				</div>
 			</div>
+			<button id="next-episode" class="glass" onclick="nextep()">
+				<svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><g><path d="M21.4086 9.35258C23.5305 10.5065 23.5305 13.4935 21.4086 14.6474L8.59662 21.6145C6.53435 22.736 4 21.2763 4 18.9671L4 5.0329C4 2.72368 6.53435 1.26402 8.59661 2.38548L21.4086 9.35258Z"></path></g></svg>
+				<p>Next</p>
+			</button>
 			<p id="url">movie.bike/tv?<b id="code">[ Loading... ]</b></p>
 		</div>
 		<iframe id="iframe" src="" frameborder="0" allowfullscreen allow="encrypted-media"></iframe>
