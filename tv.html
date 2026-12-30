@@ -349,6 +349,7 @@ b {
 			}
 		}
 
+		const nextepbtn = document.getElementById('next-episode');
 		function changeSeason(s) {
 			if (!tv.data) return;
 			seasonlist.hidden = true;
@@ -357,6 +358,7 @@ b {
 			document.getElementById('selected-season').innerText = `S${s}`;
 			const eps = tv.data.find(e => e[0] === tv.s)?.[2] || 1;
 			initList(episodelist, Array.from({ length: eps }, (_,n)=>n+1), e => `E${e}`, e => e, changeEpisode);
+			nextepbtn.hidden = s >= Math.max(...tv.data.map(s => s[0]));
 			changeEpisode(oldtvs === s && tv.e && tv.e <= eps ? tv.e : 1);
 		}
 		function changeEpisode(e) {
@@ -366,6 +368,15 @@ b {
 			document.getElementById('selected-episode').innerText = `E${e}`;
 			document.getElementById('code').innerText = code + `-s${tv.s}e${tv.e}`;
 			server(curserver);
+		}
+
+		function nextep() {
+			if (!tv.data) return;
+			const curs = tv.data.find(s => s[0] == tv.s);
+			if (!curs) return;
+			if (tv.e+1 > curs[2]) {
+				if (curs[0] < Math.max(...tv.data.map(s => s[0]))) changeSeason(tv.s+1);
+			} else changeEpisode(tv.e+1);
 		}
 
 		if (code)
