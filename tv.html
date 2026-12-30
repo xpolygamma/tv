@@ -367,7 +367,9 @@ b {
 			episodelist.hidden = true;
 			tv.e = e;
 			document.getElementById('selected-episode').innerText = `E${e}`;
-			document.getElementById('code').innerText = code + `-s${tv.s}e${tv.e}`;
+			const query = code + `-s${tv.s}e${tv.e}`;
+			document.getElementById('code').innerText = query;
+			window.history.pushState({}, '', '/tv?'+query);
 			server(curserver);
 		}
 
